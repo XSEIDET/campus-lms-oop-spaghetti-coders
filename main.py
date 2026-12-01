@@ -51,10 +51,17 @@ except ValueError as e:
 # ---------- PRACTICAL 2: Finals Week grading queue ----------
 print("\n=== PRACTICAL 2: FINALS WEEK GRADING QUEUE ===\n")
 
-finals_student = StudentProfile("Ethan Abuton", "2026-001")
+# Max is 110 because the four tasks add up to 110 points
+finals_student = StudentProfile("Maria Santos", "2026-002", max_total_points=110)
 
-quiz = Quiz("OOP Quiz", 40, 20)
-quiz.submit_work(15)            # 15/20 -> 30.0
+finals_portal = CoursePortal("CS3 Finals Week")
+finals_portal.accept_submission(finals_student.student_name)
+
+quiz1 = Quiz("OOP Quiz", 40, 20)
+quiz1.submit_work(15)           # 15/20 -> 30.0
+
+quiz2 = Quiz("Git Quiz", 10, 5)
+quiz2.submit_work(4)            # 4/5 -> 8.0
 
 essay1 = Essay("Pillars of OOP", 30, 300)
 essay1.submit_work(350)         # meets minimum -> 30
@@ -62,8 +69,6 @@ essay1.submit_work(350)         # meets minimum -> 30
 essay2 = Essay("Git Reflection", 30, 300)
 essay2.submit_work(200)         # under minimum -> 24.0
 
-queue = [quiz, essay1, essay2]  # mixed stack of different types
+queue = [quiz1, essay1, quiz2, essay2]   # mixed stack
 print()
 BatchGrader().process_grades(queue, finals_student)
-
-print(f"Final score: {finals_student.get_current_score()}")  # 84.0
