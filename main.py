@@ -1,5 +1,9 @@
 from student import StudentProfile
 from portal import CoursePortal
+from quiz_task import Quiz
+from essay_task import Essay
+from auto_grader import BatchGrader
+
 
 print("=== PRACTICAL 1: INTEGRATION TESTS ===\n")
 
@@ -43,3 +47,23 @@ try:
     portal.accept_submission(student.student_name)
 except ValueError as e:
     print(f"Blocked late submission: {e}")
+
+# ---------- PRACTICAL 2: Finals Week grading queue ----------
+print("\n=== PRACTICAL 2: FINALS WEEK GRADING QUEUE ===\n")
+
+finals_student = StudentProfile("Ethan Abuton", "2026-001")
+
+quiz = Quiz("OOP Quiz", 40, 20)
+quiz.submit_work(15)            # 15/20 -> 30.0
+
+essay1 = Essay("Pillars of OOP", 30, 300)
+essay1.submit_work(350)         # meets minimum -> 30
+
+essay2 = Essay("Git Reflection", 30, 300)
+essay2.submit_work(200)         # under minimum -> 24.0
+
+queue = [quiz, essay1, essay2]  # mixed stack of different types
+print()
+BatchGrader().process_grades(queue, finals_student)
+
+print(f"Final score: {finals_student.get_current_score()}")  # 84.0
