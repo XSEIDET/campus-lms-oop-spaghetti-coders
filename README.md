@@ -3,8 +3,8 @@
 A simple Learning Management System made in Python for our SA Practical 1 and 2. It uses the Four Pillars of OOP.
 
 **Team Spaghetti Coders**
-- Member A: [Name]
-- Member B: [Name]
+- Member A: Yoanna Cabatingan
+- Member B: Rav Calimutan
 - Member C: Ethan Abuton
 
 ## Files
